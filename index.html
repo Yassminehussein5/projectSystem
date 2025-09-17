@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Personal Website | موقع شخصي</title>
+    <style>
+        :root {
+            --primary: #4a90e2;
+            --primary-dark: #357ABD;
+            --secondary: #50e3c2;
+            --background: #f9f9f9;
+            --text-dark: #333;
+            --text-light: #fff;
+            --danger: #e94e4e;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background: var(--background);
+            color: var(--text-dark);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body[dir="rtl"] {
+            direction: rtl;
+        }
+
+        header {
+            background: var(--primary);
+            color: var(--text-light);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-weight: 700;
+        }
+
+        nav a {
+            color: var(--text-light);
+            margin-left: 1.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        .lang-toggle {
+            cursor: pointer;
+            background: var(--secondary);
+            border: none;
+            padding: 0.5rem 1rem;
+            color: var(--text-dark);
+            font-weight: 600;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        .lang-toggle:hover {
+            background: var(--primary-dark);
+            color: var(--text-light);
+        }
+
+        main {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        section {
+            margin-bottom: 3rem;
+        }
+
+        h2 {
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+
+        p {
+            line-height: 1.6;
+        }
+
+        form {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 0.6rem;
+            margin-bottom: 1rem;
+            border: 1.5px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        button {
+            background: var(--primary);
+            color: var(--text-light);
+            border: none;
+            padding: 0.7rem 1.3rem;
+            font-weight: 700;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background: var(--primary-dark);
+        }
+
+        .cards {
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 500px;
+        }
+
+        .card {
+            background: white;
+            padding: 1rem 1.3rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card .info {
+            flex: 1;
+        }
+
+        .card .info p {
+            margin: 0.2rem 0;
+        }
+
+        .card button {
+            margin-left: 0.6rem;
+            background: var(--secondary);
+            color: var(--text-dark);
+            font-weight: 600;
+            border-radius: 4px;
+            padding: 0.4rem 0.7rem;
+            border: none;
+        }
+
+        .card button.delete {
+            background: var(--danger);
+            color: var(--text-light);
+        }
+
+        .card button:hover {
+            opacity: 0.85;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            nav a {
+                margin-left: 0;
+                margin-right: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1 id="site-title">My Personal Site | موقعي الشخصي</h1>
+        <nav>
+            <a href="#home" id="nav-home">Home | الصفحة الرئيسية</a>
+            <a href="#about" id="nav-about">About | من أنا</a>
+            <a href="#contact" id="nav-contact">Contact Us | اتصل بنا</a>
+        </nav>
+        <button class="lang-toggle" id="langToggle">العربية</button>
+    </header>
+
+    <main>
+        <section id="home" lang="en" aria-label="Home section">
+            <h2>Welcome to my personal website</h2>
+            <p>This is a modern, bilingual website example built with pure HTML, CSS, and JavaScript.</p>
+        </section>
+
+        <section id="about" lang="en" aria-label="About section" style="display:none;">
+            <h2>About Me</h2>
+            <p>Hello! I am a passionate front-end developer with experience in building modern web interfaces.</p>
+        </section>
+
+        <section id="contact" lang="en" aria-label="Contact Us section" style="display:none;">
+            <h2>Contact Us</h2>
+            <form id="contactForm" autocomplete="off">
+                <label for="nameInput">Name</label>
+                <input type="text" id="nameInput" name="name" required placeholder="Your Name" />
+
+                <label for="emailInput">Email</label>
+                <input type="email" id="emailInput" name="email" required placeholder="you@example.com" />
+
+                <label for="messageInput">Message</label>
+                <textarea id="messageInput" name="message" rows="4" required placeholder="Your message here"></textarea>
+
+                <button type="submit" id="submitBtn">Add Card</button>
+            </form>
+
+            <div class="cards" id="cardsContainer" aria-live="polite" aria-relevant="additions removals"></div>
+        </section>
+    </main>
+
+    <script>
+        (() => {
+            const langToggle = document.getElementById('langToggle');
+            const body = document.body;
+            const siteTitle = document.getElementById('site-title');
+            const navHome = document.getElementById('nav-home');
+            const navAbout = document.getElementById('nav-about');
+            const navContact = document.getElementById('nav-contact');
+
+            // Sections
+            const sections = {
+                home: document.getElementById('home'),
+                about: document.getElementById('about'),
+                contact: document.getElementById('contact'),
+            };
+
+            // Language text content
+            const content = {
+                en: {
+                    siteTitle: 'My Personal Site',
+                    navHome: 'Home',
+                    navAbout: 'About',
+                    navContact: 'Contact Us',
+                    langToggle: 'العربية',
+                    homeHeading: 'Welcome to my personal website',
+                    homeText: 'This is a modern, bilingual website example built with pure HTML, CSS, and JavaScript.',
+                    aboutHeading: 'About Me',
+                    aboutText: 'Hello! I am a passionate front-end developer with experience in building modern web interfaces.',
+                    contactHeading: 'Contact Us',
+                    labelName: 'Name',
+                    labelEmail: 'Email',
+                    labelMessage: 'Message',
+                    namePlaceholder: 'Your Name',
+                    emailPlaceholder: 'you@example.com',
+                    messagePlaceholder: 'Your message here',
+                    addCardBtn: 'Add Card',
+                    updateBtn: 'Update',
+                    deleteBtn: 'Delete',
+                    validationName: 'Please enter a name.',
+                    validationEmail: 'Please enter a valid email.',
+                    validationMessage: 'Please enter a message.',
+                },
+                ar: {
+                    siteTitle: 'موقعي الشخصي',
+                    navHome: 'الصفحة الرئيسية',
+                    navAbout: 'من أنا',
+                    navContact: 'اتصل بنا',
+                    langToggle: 'English',
+                    homeHeading: 'مرحباً بك في موقعي الشخصي',
+                    homeText: 'هذا موقع ثنائي اللغة حديث تم بناؤه باستخدام HTML و CSS و JavaScript فقط.',
+                    aboutHeading: 'من أنا',
+                    aboutText: 'مرحباً! أنا مطور واجهات أمامية شغوف ولدي خبرة في بناء واجهات ويب حديثة.',
+                    contactHeading: 'اتصل بنا',
+                    labelName: 'الاسم',
+                    labelEmail: 'البريد الإلكتروني',
+                    labelMessage: 'الرسالة',
+                    namePlaceholder: 'اسمك',
+                    emailPlaceholder: 'example@you.com',
+                    messagePlaceholder: 'اكتب رسالتك هنا',
+                    addCardBtn: 'إضافة بطاقة',
+                    updateBtn: 'تحديث',
+                    deleteBtn: 'حذف',
+                    validationName: 'يرجى إدخال الاسم.',
+                    validationEmail: 'يرجى إدخال بريد إلكتروني صحيح.',
+                    validationMessage: 'يرجى إدخال رسالة.',
+                }
+            };
+
+            let currentLang = 'en';
+
+            // Update text content based on language
+            function updateLanguage() {
+                const c = content[currentLang];
+                siteTitle.textContent = c.siteTitle;
+                navHome.textContent = c.navHome;
+                navAbout.textContent = c.navAbout;
+                navContact.textContent = c.navContact;
+                langToggle.textContent = c.langToggle;
+
+                // Sections text
+                sections.home.lang = currentLang;
+                sections.about.lang = currentLang;
+                sections.contact.lang = currentLang;
+
+                sections.home.querySelector('h2').textContent = c.homeHeading;
+                sections.home.querySelector('p').textContent = c.homeText;
+
+                sections.about.querySelector('h2').textContent = c.aboutHeading;
+                sections.about.querySelector('p').textContent = c.aboutText;
+
+                sections.contact.querySelector('h2').textContent = c.contactHeading;
+
+                // Form labels and placeholders
+                document.querySelector('label[for="nameInput"]').textContent = c.labelName;
+                document.getElementById('nameInput').placeholder = c.namePlaceholder;
+
+                document.querySelector('label[for="emailInput"]').textContent = c.labelEmail;
+                document.getElementById('emailInput').placeholder = c.emailPlaceholder;
+
+                document.querySelector('label[for="messageInput"]').textContent = c.labelMessage;
+                document.getElementById('messageInput').placeholder = c.messagePlaceholder;
+
+                document.getElementById('submitBtn').textContent = c.addCardBtn;
+
+                // Update existing cards buttons text
+                document.querySelectorAll('.card').forEach(card => {
+                    card.querySelector('.update-btn').textContent = c.updateBtn;
+                    card.querySelector('.delete-btn').textContent = c.deleteBtn;
+                });
+
+                // Update dir attribute for RTL or LTR
+                if (currentLang === 'ar') {
+                    body.setAttribute('dir', 'rtl');
+                } else {
+                    body.setAttribute('dir', 'ltr');
+                }
+            }
+
+            // Language toggle handler
+            langToggle.addEventListener('click', () => {
+                currentLang = currentLang === 'en' ? 'ar' : 'en';
+                updateLanguage();
+            });
+
+            // Navigation handler
+            document.querySelectorAll('nav a').forEach(link => {
+                link.addEventListener('click', e => {
+                    e.preventDefault();
+                    const target = e.target.getAttribute('href').substring(1);
+                    for (const sec in sections) {
+                        sections[sec].style.display = sec === target ? 'block' : 'none';
+                    }
+                });
+            });
+
+            // Cards logic: add, update, delete
+            const form = document.getElementById('contactForm');
+            const cardsContainer = document.getElementById('cardsContainer');
+
+            let cardsData = [];
+            let editIndex = -1;
+
+            function validateEmail(email) {
+                return /\S+@\S+\.\S+/.test(email);
+            }
+
+            function createCardElement(data, index) {
+                const c = content[currentLang];
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.setAttribute('data-index', index);
+
+                const info = document.createElement('div');
+                info.className = 'info';
+                info.innerHTML = `
+        <p><strong>${data.name}</strong></p>
+        <p>${data.email}</p>
+        <p>${data.message}</p>
+      `;
+
+                const btnUpdate = document.createElement('button');
+                btnUpdate.className = 'update-btn';
+                btnUpdate.textContent = c.updateBtn;
+                btnUpdate.setAttribute('aria-label', c.updateBtn + ' ' + data.name);
+
+                const btnDelete = document.createElement('button');
+                btnDelete.className = 'delete-btn';
+                btnDelete.textContent = c.deleteBtn;
+                btnDelete.setAttribute('aria-label', c.deleteBtn + ' ' + data.name);
+
+                btnUpdate.addEventListener('click', () => {
+                    // Populate form to update
+                    editIndex = index;
+                    form.name.value = data.name;
+                    form.email.value = data.email;
+                    form.message.value = data.message;
+                    form.submitBtn.textContent = c.updateBtn;
+                    form.name.focus();
+                });
+
+                btnDelete.addEventListener('click', () => {
+                    cardsData.splice(index, 1);
+                    renderCards();
+                    resetForm();
+                });
+
+                card.appendChild(info);
+                card.appendChild(btnUpdate);
+                card.appendChild(btnDelete);
+
+                return card;
+            }
+
+            function renderCards() {
+                cardsContainer.innerHTML = '';
+                cardsData.forEach((data, idx) => {
+                    cardsContainer.appendChild(createCardElement(data, idx));
+                });
+            }
+
+            function resetForm() {
+                form.reset();
+                editIndex = -1;
+                form.submitBtn.textContent = content[currentLang].addCardBtn;
+            }
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const c = content[currentLang];
+                const name = form.name.value.trim();
+                const email = form.email.value.trim();
+                const message = form.message.value.trim();
+
+                if (!name) {
+                    alert(c.validationName);
+                    form.name.focus();
+                    return;
+                }
+                if (!validateEmail(email)) {
+                    alert(c.validationEmail);
+                    form.email.focus();
+                    return;
+                }
+                if (!message) {
+                    alert(c.validationMessage);
+                    form.message.focus();
+                    return;
+                }
+
+                if (editIndex === -1) {
+                    // Add new
+                    cardsData.push({ name, email, message });
+                } else {
+                    // Update existing
+                    cardsData[editIndex] = { name, email, message };
+                }
+                renderCards();
+                resetForm();
+            });
+
+            // Initialize page
+            updateLanguage();
+        })();
+    </script>
+
+</body>
+
+</html>

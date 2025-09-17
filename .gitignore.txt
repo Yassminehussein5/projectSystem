@@ -1,0 +1,2 @@
+# ignore all file end extension with  .txt
+*.txt
